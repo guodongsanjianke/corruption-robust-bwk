@@ -1,0 +1,39 @@
+{
+  "experiment_id": "known_cost_ucb_simplex_skip_supplement_grid_v1",
+  "frozen_before_run": true,
+  "design_status": "Extension requested after review of the main-grid results; every cell, seed, parameter, and validation rule was fixed before this run.",
+  "purpose": "Add the structured same-constraint USS comparator to the supplementary attack-coverage and fixed-budget figures.",
+  "algorithm": "ucb_simplex_skip_known_cost",
+  "algorithm_label": "UCB-Simplex-Skip",
+  "source_family_protocol": "large_k_benchmark_protocol.json",
+  "specialization": {
+    "costs": "known and deterministic, matching the manuscript",
+    "kappa": 1.0,
+    "reward_confidence_radius": "sqrt(2 log(max(2,t)) / N_a(t))",
+    "basis_exploration_multiplier": "1 + 2 kappa = 3",
+    "skip_guard": "skip if cumulative_cost + 1 > rho * t",
+    "basis_load_balance": "UCB-Simplex basis-local load balancing"
+  },
+  "coverage": {
+    "arm_counts": [12, 16],
+    "horizon": 20000,
+    "corruption_rates": [0.00, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.16, 0.18, 0.20],
+    "attack": "block_predictability",
+    "block_length": 100,
+    "direction": "optimal_support_down"
+  },
+  "fixed_budget": {
+    "arm_count": 16,
+    "horizons": [4000, 6000, 8000, 10000, 12000, 16000, 20000, 24000, 32000, 48000, 64000],
+    "budgets": [200, 400, 600, 800],
+    "attack": "prefix",
+    "direction": "optimal_support_down"
+  },
+  "seeds": [
+    3100, 3101, 3102, 3103, 3104, 3105, 3106, 3107, 3108, 3109,
+    3110, 3111, 3112, 3113, 3114, 3115, 3116, 3117, 3118, 3119,
+    3120, 3121, 3122, 3123, 3124, 3125, 3126, 3127, 3128, 3129
+  ],
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 271828
+}

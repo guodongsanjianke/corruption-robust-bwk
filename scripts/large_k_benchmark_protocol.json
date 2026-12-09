@@ -1,0 +1,55 @@
+{
+  "experiment_id": "large_k_canonical_extension_v2_frozen",
+  "frozen_before_test": true,
+  "scientific_question": "Do the corruption-robustness and fixed-budget rate patterns persist when the canonical binding instance is augmented with many primitive-arm distractors?",
+  "arm_counts": [8, 12, 16],
+  "corruption_sweep_horizon": 20000,
+  "corruption_rates": [0.00, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.16, 0.18, 0.20],
+  "trajectory_arm_count": 16,
+  "trajectory_corruption_rate": 0.12,
+  "trajectory_checkpoints": 61,
+  "fixed_budget_arm_count": 16,
+  "fixed_horizons": [4000, 6000, 8000, 10000, 12000, 16000, 20000, 24000, 32000, 48000, 64000],
+  "fixed_budgets": [200, 400, 600, 800],
+  "algorithms": ["basis_barbar", "primitive_ucb1", "primitive_exp3"],
+  "algorithm_labels": {
+    "basis_barbar": "Vertex-BARBAR",
+    "primitive_ucb1": "Arm-UCB1",
+    "primitive_exp3": "Arm-EXP3"
+  },
+  "instance_family": {
+    "name": "canonical_linear_vertex_extension",
+    "rho": 0.5,
+    "low_cost": 0.25,
+    "high_cost": 0.75,
+    "distractor_cost": 0.5,
+    "optimal_low_mean": 0.5,
+    "optimal_high_mean": 0.75,
+    "distractor_mean": 0.5,
+    "reward_half_width": 0.1,
+    "minimum_vertex_gap": 0.125,
+    "corruption_per_attacked_round": 0.2
+  },
+  "corruption_sweep_attack": {
+    "name": "block_predictability",
+    "block_length": 100,
+    "direction": "optimal_support_down",
+    "information": "public history and the current pre-action distribution only",
+    "exact_budget": true
+  },
+  "fixed_budget_attack": {
+    "name": "prefix",
+    "direction": "optimal_support_down",
+    "exact_budget": true
+  },
+  "basis_barbar_lambda_coefficient": 0.5,
+  "lambda_source": "Carried over from the disjoint canonical K=3 calibration in predictability_benchmark; no canonical-extension test outcome is used for tuning.",
+  "engineering_pilot": {
+    "seeds": [3000, 3001],
+    "use": "runtime and implementation checks only; excluded from every reported cell"
+  },
+  "seeds": [3100, 3101, 3102, 3103, 3104, 3105, 3106, 3107, 3108, 3109, 3110, 3111, 3112, 3113, 3114, 3115, 3116, 3117, 3118, 3119, 3120, 3121, 3122, 3123, 3124, 3125, 3126, 3127, 3128, 3129],
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 314159,
+  "archived_stress_family": "The prespecified v1 two-cost-level family had M growing quadratically with K and is retained in results/large_k_benchmark_v1_quadratic_archive as a negative finite-horizon stress test."
+}

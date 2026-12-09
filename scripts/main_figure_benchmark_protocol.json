@@ -1,0 +1,60 @@
+{
+  "experiment_id": "main_figure_four_panel_v3_20pct_coverage_50000_round_scale",
+  "frozen_before_run": true,
+  "design_revision": "Panel (b) uses 20% attacked rounds; panel (d) uses T=50000, correcting the superseded v2 value T=5000 before the v3 runs.",
+  "scientific_question": "How do fixed and proportional corruption affect regret over time, and how does fixed-budget performance change with the number of primitive arms?",
+  "fixed_budget": 400,
+  "fixed_budget_arm_count": 8,
+  "fixed_horizons": [4000, 6000, 8000, 10000, 12000, 16000, 20000, 24000, 32000, 48000, 64000],
+  "proportional_arm_count": 8,
+  "proportional_horizon": 64000,
+  "proportional_corruption_rate": 0.04,
+  "proportional_checkpoints": 61,
+  "trajectory_arm_count": 8,
+  "trajectory_corruption_rate": 0.04,
+  "trajectory_checkpoints": 61,
+  "scale_arm_counts": [4, 6, 8, 10, 12, 14, 16],
+  "scale_horizon": 50000,
+  "corruption_sweep_horizon": 20000,
+  "corruption_sweep_source": "large_k_canonical_extension_v2_frozen: K=8, T=20000, 11 prespecified rates",
+  "algorithms": ["basis_barbar", "primitive_ucb1", "primitive_exp3"],
+  "algorithm_labels": {
+    "basis_barbar": "Vertex-BARBAR",
+    "primitive_ucb1": "Arm-UCB1",
+    "primitive_exp3": "Arm-EXP3"
+  },
+  "instance_family": {
+    "name": "canonical_linear_vertex_extension",
+    "rho": 0.5,
+    "low_cost": 0.25,
+    "high_cost": 0.75,
+    "distractor_cost": 0.5,
+    "optimal_low_mean": 0.5,
+    "optimal_high_mean": 0.75,
+    "distractor_mean": 0.5,
+    "reward_half_width": 0.1,
+    "minimum_vertex_gap": 0.125,
+    "corruption_per_attacked_round": 0.2
+  },
+  "corruption_sweep_attack": {
+    "name": "block_predictability",
+    "block_length": 100,
+    "direction": "optimal_support_down",
+    "information": "public history and the current pre-action distribution only",
+    "exact_budget": true
+  },
+  "fixed_budget_attack": {
+    "name": "prefix",
+    "direction": "optimal_support_down",
+    "exact_budget": true
+  },
+  "basis_barbar_lambda_coefficient": 0.5,
+  "lambda_source": "Carried over from the disjoint canonical K=3 calibration; no result in this experiment is used for tuning.",
+  "engineering_pilot": {
+    "seeds": [3198, 3199],
+    "use": "runtime and implementation checks only; excluded from reported cells"
+  },
+  "seeds": [3200, 3201, 3202, 3203, 3204, 3205, 3206, 3207, 3208, 3209, 3210, 3211, 3212, 3213, 3214, 3215, 3216, 3217, 3218, 3219, 3220, 3221, 3222, 3223, 3224, 3225, 3226, 3227, 3228, 3229],
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 271828
+}

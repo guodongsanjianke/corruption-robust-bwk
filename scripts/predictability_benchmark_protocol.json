@@ -1,0 +1,38 @@
+{
+  "protocol_id": "block_predictability_benchmark_v4_fresh_primitive_arm_test",
+  "frozen_before_final_test": true,
+  "scientific_question": "How does Vertex-BARBAR compare with direct primitive-arm UCB1 and EXP3 under the same prefix constraint and a legal action-level corruption rule?",
+  "horizon": 20000,
+  "corruption_rates": [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19, 0.20],
+  "corruption_per_attacked_round": 0.2,
+  "attack": {
+    "name": "block_predictability",
+    "block_length": 100,
+    "information": "public history and the current pre-action distribution only",
+    "rule": "Within each block, prioritize a round exactly when the publicly known probability of the next primitive action lying in the clean-optimal LP support is one; use the final rounds of the block only to fill the prespecified block quota.",
+    "direction": "lower every primitive arm in the clean-optimal LP support by eta; do not raise any arm",
+    "exact_budget": true
+  },
+  "calibration": {
+    "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119],
+    "basis_barbar_lambda_coefficients": [0.5, 0.75, 1.0, 1.5, 2.0],
+    "selection_metric": "minimum mean Vertex-BARBAR regret_over_T over the clean cell and corruption rates 0.01 through 0.16, averaged with equal weight over cells",
+    "baseline_results_are_not_used_for_parameter_selection": true
+  },
+  "test": {
+    "seeds": [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029],
+    "excluded_engineering_pilot_seeds": [200, 201, 202, 203, 204],
+    "primary_rates": [0.08, 0.12, 0.16],
+    "paired_comparisons": [
+      "basis_barbar_minus_primitive_ucb1",
+      "basis_barbar_minus_primitive_exp3"
+    ],
+    "uncertainty": "paired seed bootstrap confidence intervals with 10000 resamples"
+  },
+  "reporting": {
+    "show_all_rates": true,
+    "mark_rate_0.20_as_full_round_contamination": true,
+    "legacy_four_attack_benchmark": "archive_only_not_paper_facing",
+    "interpretation": "representation-and-corruption stress test against simple primitive-arm wrappers; not evidence of uniform dominance over constrained BwK methods"
+  }
+}

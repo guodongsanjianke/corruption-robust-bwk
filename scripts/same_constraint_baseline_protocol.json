@@ -1,0 +1,42 @@
+{
+  "experiment_id": "known_cost_ucb_simplex_skip_two_cell_audit_v1",
+  "frozen_before_run": true,
+  "purpose": "Add a literature-grounded anytime-knapsack comparator on two representative main-figure cells.",
+  "algorithm": "ucb_simplex_skip_known_cost",
+  "algorithm_label": "UCB-Simplex-Skip",
+  "source": {
+    "ucb_simplex": "Flajolet and Jaillet (2015), Logarithmic Regret Bounds for Bandits with Knapsacks, arXiv:1510.01800",
+    "anytime_skip_conversion": "Elumar, Tekin, and Yagan (2025), Bandits with Anytime Knapsacks, Section 3.1 and experiments"
+  },
+  "specialization": {
+    "costs": "known and deterministic, matching the manuscript",
+    "reward_confidence_radius": "sqrt(2 log(t) / N_a(t))",
+    "basis_exploration_multiplier": "1 + 2 kappa",
+    "kappa": 1.0,
+    "kappa_note": "The smallest valid public upper bound for the canonical family; using it favors the baseline.",
+    "skip_guard": "skip if cumulative_cost + 1 > rho * t",
+    "basis_load_balance": "within each selected binding basis, choose the high-cost action when local spend <= local selections * rho and the low-cost action otherwise"
+  },
+  "cells": [
+    {
+      "suite": "fixed_budget",
+      "K": 8,
+      "T": 20000,
+      "fixed_budget": 400
+    },
+    {
+      "suite": "corruption",
+      "K": 8,
+      "T": 64000,
+      "corruption_rate": 0.04,
+      "attacked_round_fraction": 0.20
+    }
+  ],
+  "seeds": [
+    3200, 3201, 3202, 3203, 3204, 3205, 3206, 3207, 3208, 3209,
+    3210, 3211, 3212, 3213, 3214, 3215, 3216, 3217, 3218, 3219,
+    3220, 3221, 3222, 3223, 3224, 3225, 3226, 3227, 3228, 3229
+  ],
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 314159
+}

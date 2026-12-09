@@ -1,0 +1,35 @@
+{
+  "experiment_id": "known_cost_ucb_simplex_skip_main_grid_v1",
+  "frozen_before_run": true,
+  "purpose": "Evaluate the literature-grounded same-constraint comparator on every cell used by the four-panel main figure.",
+  "algorithm": "ucb_simplex_skip_known_cost",
+  "algorithm_label": "UCB-Simplex-Skip",
+  "specialization": {
+    "costs": "known and deterministic, matching the manuscript",
+    "kappa": 1.0,
+    "skip_guard": "skip if cumulative_cost + 1 > rho * t",
+    "basis_load_balance": "UCB-Simplex basis-local load balancing"
+  },
+  "fixed_budget": 400,
+  "fixed_horizons": [4000, 6000, 8000, 10000, 12000, 16000, 20000, 24000, 32000, 48000, 64000],
+  "scale_arm_counts": [4, 6, 8, 10, 12, 14, 16],
+  "scale_horizon": 50000,
+  "coverage_rates": [0.00, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.16, 0.18, 0.20],
+  "coverage_horizon": 20000,
+  "trajectory_horizon": 64000,
+  "trajectory_rate": 0.04,
+  "trajectory_checkpoints": 61,
+  "arm_count": 8,
+  "seeds": [
+    3200, 3201, 3202, 3203, 3204, 3205, 3206, 3207, 3208, 3209,
+    3210, 3211, 3212, 3213, 3214, 3215, 3216, 3217, 3218, 3219,
+    3220, 3221, 3222, 3223, 3224, 3225, 3226, 3227, 3228, 3229
+  ],
+  "coverage_seeds": [
+    3100, 3101, 3102, 3103, 3104, 3105, 3106, 3107, 3108, 3109,
+    3110, 3111, 3112, 3113, 3114, 3115, 3116, 3117, 3118, 3119,
+    3120, 3121, 3122, 3123, 3124, 3125, 3126, 3127, 3128, 3129
+  ],
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 161803
+}
