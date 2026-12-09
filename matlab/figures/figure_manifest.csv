@@ -1,0 +1,5 @@
+figure_stem,source_tables,seeds_per_cell
+large_k_corruption,main_figure_summary.csv+main_figure_trajectory.csv+main_figure_corruption.csv+uss_main_summary.csv+uss_main_trajectory.csv,30
+mechanism_overview,none,NA
+supp_attack_coverage,large_k_corruption.csv+uss_supplement_summary.csv,30
+supp_fixed_budget,large_k_fixed_budget.csv+uss_supplement_summary.csv,30
