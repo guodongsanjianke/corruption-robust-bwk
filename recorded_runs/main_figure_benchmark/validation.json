@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "experiment_id": "main_figure_four_panel_v3_20pct_coverage_50000_round_scale",
+  "basis_barbar_lambda_coefficient": 0.5,
+  "quick": false,
+  "runs": 1710,
+  "simulated_rounds": 59220000,
+  "maximum_realized_C_error": 1.3733369996771216e-10,
+  "maximum_prefix_violation": 0.0,
+  "event_order_verified": true,
+  "all_prefix_feasible": true,
+  "maximum_checkpoint_corruption_error": 3.283275873400271e-10,
+  "maximum_trajectory_terminal_error": 0.0,
+  "seeds_per_cell": 30,
+  "new_simulation_cells": 57,
+  "reused_corruption_sweep": "large_k_canonical_extension_v2_frozen: K=8, T=20000, 11 prespecified rates",
+  "elapsed_seconds": 552.3298761844635,
+  "workers": 12,
+  "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1"
+}
