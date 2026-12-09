@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "experiment_id": "large_k_canonical_extension_v2_frozen",
+  "suite": "fixed_budget",
+  "quick": false,
+  "runs": 3960,
+  "simulated_rounds": 87840000,
+  "maximum_realized_C_error": 4.490630090003833e-11,
+  "maximum_prefix_violation": 0.0,
+  "event_order_verified": true,
+  "all_prefix_feasible": true,
+  "seeds_per_cell": 30,
+  "lambda_coefficient": 0.5,
+  "lambda_source": "Carried over from the disjoint canonical K=3 calibration in predictability_benchmark; no canonical-extension test outcome is used for tuning.",
+  "elapsed_seconds": 1135.9858331680298,
+  "workers": 16,
+  "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1"
+}
