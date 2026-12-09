@@ -1,0 +1,41 @@
+# Local environments and interpreter caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Fresh simulation runs are distinct from the retained recorded_runs data
+scripts/results/
+
+# Rebuildable MATLAB exports; current vector PDF files remain tracked
+matlab/figures/*.png
+matlab/figures/*.fig
+*.asv
+
+# TeX intermediates, if manuscript sources are added locally
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Local-only configuration and temporary checks
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.checks/
+
+# These do not belong in a public research repository
+*invoice*
+*passport*
+*registration*
+*visa*

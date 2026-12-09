@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this research code or data, please cite the associated paper."
+type: software
+repository-code: "https://github.com/guodongsanjianke/corruption-robust-bwk"
+title: "Research materials for Corruption-Robust Bandits with One Knapsack under Prefix Feasibility"
+authors:
+  - family-names: Li
+    given-names: Ziwei
+  - family-names: Zhang
+    given-names: Haoran
+  - family-names: Yang
+    given-names: Lin
+preferred-citation:
+  type: unpublished
+  title: "Corruption-Robust Bandits with One Knapsack under Prefix Feasibility"
+  authors:
+    - family-names: Li
+      given-names: Ziwei
+    - family-names: Zhang
+      given-names: Haoran
+    - family-names: Yang
+      given-names: Lin
+  notes: "Accepted at AAAI-27. Publication metadata will be added after release."
