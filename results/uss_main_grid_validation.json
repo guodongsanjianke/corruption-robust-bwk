@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "experiment_id": "known_cost_ucb_simplex_skip_main_grid_v1",
+  "runs": 900,
+  "simulated_rounds": 26340000,
+  "cells": 30,
+  "seeds_per_cell": 30,
+  "maximum_prefix_violation": 0.0,
+  "maximum_realized_C_error": 1.4470060705207288e-09,
+  "event_order_verified": true,
+  "elapsed_seconds": 438.23562240600586
+}

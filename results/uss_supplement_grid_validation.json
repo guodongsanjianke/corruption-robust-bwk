@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "experiment_id": "known_cost_ucb_simplex_skip_supplement_grid_v1",
+  "quick": false,
+  "runs": 1980,
+  "simulated_rounds": 42480000,
+  "cells": 66,
+  "seeds_per_cell": 30,
+  "maximum_prefix_violation": 0.0,
+  "maximum_realized_C_error": 1.4470060705207288e-09,
+  "event_order_verified": true,
+  "elapsed_seconds": 491.83455443382263,
+  "workers": 16,
+  "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1"
+}
