@@ -1,0 +1,12 @@
+{
+  "selected_lambda_coefficient": 0.5,
+  "selection_metric": "minimum mean Vertex-BARBAR regret_over_T over the clean cell and corruption rates 0.01 through 0.16, averaged with equal weight over cells",
+  "baseline_results_used": false,
+  "validation": {
+    "runs": 1700,
+    "simulated_rounds": 34000000,
+    "maximum_realized_C_error": 7.194103091023862e-10,
+    "maximum_prefix_violation": 0.0,
+    "event_order_verified": true
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "terminal_runs": 90,
+  "checkpoint_rows": 4500,
+  "terminal_reproduction_error": 0.0,
+  "all_prefix_feasible": true
+}

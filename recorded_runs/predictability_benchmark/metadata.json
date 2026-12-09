@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "protocol_id": "block_predictability_benchmark_v4_fresh_primitive_arm_test",
+  "selected_lambda_coefficient": 0.5,
+  "selection_reused_for_fresh_test": true,
+  "test_validation": {
+    "runs": 1890,
+    "simulated_rounds": 37800000,
+    "maximum_realized_C_error": 1.4470060705207288e-09,
+    "maximum_prefix_violation": 0.0,
+    "event_order_verified": true
+  },
+  "elapsed_seconds": 988.0908989906311,
+  "workers": 12,
+  "bootstrap_draws": 10000,
+  "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "calibration_and_test_seeds_disjoint": true,
+  "engineering_pilot_and_test_seeds_disjoint": true,
+  "selection_uses_barbar_only": true,
+  "primitive_baseline_static_audit": true,
+  "selected_lambda_coefficient": 0.5,
+  "test_runs": 1890,
+  "test_simulated_rounds": 37800000,
+  "all_prefix_feasible": true,
+  "maximum_realized_C_error": 1.4470060705207288e-09,
+  "calibration_score_reduction_error": 8.326672684688674e-17,
+  "summary_mean_reduction_error": 9.71445146547012e-17,
+  "comparison_mean_reduction_error": 9.8879238130678e-17
+}
