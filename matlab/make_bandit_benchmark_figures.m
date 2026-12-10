@@ -392,7 +392,7 @@ for panel = 1:2
     if panel == 1
         ylim(ax, [1700 2525]); yticks(ax, [1800 2000 2200 2400]);
     else
-        ylim(ax, [1950 2525]); yticks(ax, [2000 2200 2400]);
+        ylim(ax, [1900 2525]); yticks(ax, [2000 2200 2400]);
     end
     styleDenseAxes(ax);
     panelTitle = title(ax, sprintf('(%c)  %d arms', ...
