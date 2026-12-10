@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this research code or data, please cite the associated paper."
 type: software
 repository-code: "https://github.com/guodongsanjianke/vertex-barbar"
-title: "Research materials for Corruption-Robust Bandits with One Knapsack under Prefix Feasibility"
+title: "Research materials for Corruption-Robust Bandits with One Knapsack Under Prefix Feasibility"
 authors:
   - family-names: Li
     given-names: Ziwei
@@ -12,7 +12,7 @@ authors:
     given-names: Lin
 preferred-citation:
   type: unpublished
-  title: "Corruption-Robust Bandits with One Knapsack under Prefix Feasibility"
+  title: "Corruption-Robust Bandits with One Knapsack Under Prefix Feasibility"
   authors:
     - family-names: Li
       given-names: Ziwei

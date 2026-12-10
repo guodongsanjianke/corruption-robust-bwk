@@ -1,4 +1,4 @@
-# Corruption-Robust Bandits with One Knapsack under Prefix Feasibility
+# Corruption-Robust Bandits with One Knapsack Under Prefix Feasibility
 
 Research materials for the AAAI-27 paper by Ziwei Li, Haoran Zhang, and Lin Yang,
 School of Intelligence Science and Technology, Nanjing University.
