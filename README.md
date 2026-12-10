@@ -10,7 +10,7 @@ dataset or pretrained model is needed.
 
 - [Paper](paper/paper.pdf)
 - [Extended version with complete appendices](paper/extended.pdf)
-- [Repository](https://github.com/guodongsanjianke/corruption-robust-bwk)
+- [Repository](https://github.com/guodongsanjianke/vertex-barbar)
 
 ## Contents
 
