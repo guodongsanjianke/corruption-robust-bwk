@@ -148,12 +148,52 @@ classdef BwkPlot
             set(findall(fig, '-property', 'FontName'), 'FontName', 'Times New Roman');
             exportgraphics(fig, rawPdfPath, 'ContentType', 'vector', ...
                 'BackgroundColor', 'white');
+            % Optional local QA: retain measurable fonts and exact plotted
+            % coordinates before text is converted to vector outlines.
+            auditDir = getenv('BWK_FIGURE_AUDIT_DIR');
+            if ~isempty(auditDir)
+                if ~exist(auditDir, 'dir'); mkdir(auditDir); end
+                copyfile(rawPdfPath, fullfile(auditDir, [stem '_fonted.pdf']));
+                BwkPlot.auditFigure(fig, fullfile(auditDir, [stem '.json']));
+            end
             exportgraphics(fig, pngPath, 'Resolution', 600, ...
                 'BackgroundColor', 'white');
             savefig(fig, figPath, 'compact');
             close(fig);
             BwkPlot.outlinePdfText(rawPdfPath, pdfPath);
             delete(rawPdfPath);
+        end
+
+        function auditFigure(fig, path)
+            axesHandles = findall(fig, 'Type', 'axes');
+            panels = cell(numel(axesHandles), 1);
+            for i = 1:numel(axesHandles)
+                ax = axesHandles(i);
+                panel = struct('xlim', ax.XLim, 'ylim', ax.YLim, ...
+                    'xtick', ax.XTick, 'ytick', ax.YTick, ...
+                    'xscale', ax.XScale, 'yscale', ax.YScale);
+                lines = findall(ax, 'Type', 'line');
+                panel.lines = cell(numel(lines), 1);
+                for j = 1:numel(lines)
+                    h = lines(j);
+                    panel.lines{j} = struct('x', h.XData, 'y', h.YData, ...
+                        'color', h.Color, 'marker', h.Marker, ...
+                        'markerIndices', h.MarkerIndices, 'markerSize', h.MarkerSize, ...
+                        'lineStyle', h.LineStyle, 'lineWidth', h.LineWidth);
+                end
+                patches = findall(ax, 'Type', 'patch');
+                panel.bands = cell(numel(patches), 1);
+                for j = 1:numel(patches)
+                    h = patches(j);
+                    panel.bands{j} = struct('x', h.XData, 'y', h.YData, ...
+                        'faceColor', h.FaceColor, 'faceAlpha', h.FaceAlpha);
+                end
+                panels{i} = panel;
+            end
+            fid = fopen(path, 'w');
+            assert(fid ~= -1, 'Could not create local figure audit.');
+            cleanup = onCleanup(@() fclose(fid)); %#ok<NASGU>
+            fprintf(fid, '%s', jsonencode(struct('panels', {panels})));
         end
 
         function outlinePdfText(inputPath, outputPath)

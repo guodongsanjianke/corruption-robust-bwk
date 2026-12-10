@@ -257,7 +257,7 @@ xlabel(ax1, 'Horizon');
 xlim(ax1, [0 66000]); xticks(ax1, [0 32000 64000]);
 xticklabels(ax1, {'0','32000','64000'});
 ylim(ax1, [0 7200]); yticks(ax1, [0 3000 6000]);
-styleMainAxes(ax1); compactPanelLabel(ax1, '(a)', 7.8);
+styleMainAxes(ax1); compactPanelLabel(ax1, '(a)', 9.2);
 
 % (b) One K=8 trajectory with 20% of rounds attacked, hence C_t=0.04t.
 ax2 = nexttile(layout, 2); hold(ax2, 'on');
@@ -282,7 +282,7 @@ xlabel(ax2, 'Round');
 xlim(ax2, [0 66000]); xticks(ax2, [0 32000 64000]);
 xticklabels(ax2, {'0','32000','64000'});
 ylim(ax2, [0 8400]); yticks(ax2, [0 4000 8000]);
-styleMainAxes(ax2); compactPanelLabel(ax2, '(b)', 7.8);
+styleMainAxes(ax2); compactPanelLabel(ax2, '(b)', 9.2);
 
 % (c) Frozen K=8 attack-coverage sweep at T=20,000.  Every attacked
 % round contributes attackMagnitude to C, so coverage=(C/T)/attackMagnitude.
@@ -306,7 +306,11 @@ end
 xlabel(ax3, 'Attacked rounds (%)');
 xlim(ax3, [-2.5 102.5]); xticks(ax3, [0 50 100]);
 ylim(ax3, [1200 2625]); yticks(ax3, [1200 1800 2400]);
-styleMainAxes(ax3); compactPanelLabel(ax3, '(c)', 7.8);
+styleMainAxes(ax3);
+panelLabel = compactPanelLabel(ax3, '(c)', 9.2);
+% Keep the enlarged panel letter clear of the upper orange plateau.
+set(panelLabel, 'Position', [0.975 0.04 0], ...
+    'HorizontalAlignment', 'right', 'VerticalAlignment', 'bottom');
 markTruncatedYAxis(ax3);
 
 % (d) Arm-count comparison at fixed T=50,000 and C=400.
@@ -329,17 +333,17 @@ end
 xlabel(ax4, 'Number of arms');
 xlim(ax4, [3.5 16.5]); xticks(ax4, [4 8 12 16]);
 ylim(ax4, [800 6100]); yticks(ax4, [1000 3000 5000]);
-styleMainAxes(ax4); compactPanelLabel(ax4, '(d)', 7.8);
+styleMainAxes(ax4); compactPanelLabel(ax4, '(d)', 9.2);
 markTruncatedYAxis(ax4);
 
 sharedY = ylabel(layout, 'Cumulative pseudo-regret');
 BwkPlot.styleLayoutLabel(sharedY);
-sharedY.FontSize = 7.8;
+sharedY.FontSize = 9.2;
 
 lgd = legend(ax1, handles1, labels, 'Orientation', 'horizontal', ...
-    'NumColumns', 4, 'Box', 'on');
+    'NumColumns', 2, 'Box', 'on');
 lgd.Layout.Tile = 'north';
-BwkPlot.styleLegend(lgd, 7.5);
+BwkPlot.styleLegend(lgd, 9.2);
 if isprop(lgd, 'ItemTokenSize')
     lgd.ItemTokenSize = [8, 5];
 end
@@ -393,7 +397,7 @@ for panel = 1:2
     styleDenseAxes(ax);
     panelTitle = title(ax, sprintf('(%c)  %d arms', ...
         char('a'+panel-1), armCounts(panel)));
-    set(panelTitle, 'FontName', 'Times New Roman', 'FontSize', 6.6, ...
+    set(panelTitle, 'FontName', 'Times New Roman', 'FontSize', 9.2, ...
         'FontWeight', 'bold', 'Color', [0 0 0]);
     if panel == 1
         sharedHandles = handles;
@@ -402,7 +406,7 @@ for panel = 1:2
 end
 lgd = legend(legendAxes, sharedHandles, labels, ...
     'Orientation', 'horizontal', 'NumColumns', 2);
-styleDenseLegend(lgd, 7.3);
+styleDenseLegend(lgd, 9.2);
 lgd.Layout.Tile = 'north';
 BwkPlot.exportFigure(fig, outputDir, 'supp_attack_coverage');
 end
@@ -447,7 +451,7 @@ for panel = 1:4
     ylim(ax, [0 8000]); yticks(ax, [0 4000 8000]);
     styleDenseAxes(ax);
     compactPanelLabel(ax, sprintf('(%c)  C=%d', char('a'+panel-1), ...
-        budgets(panel)), 7.0);
+        budgets(panel)), 9.2);
     if panel == 1
         sharedHandles = handles;
         legendAxes = ax;
@@ -455,7 +459,7 @@ for panel = 1:4
 end
 lgd = legend(legendAxes, sharedHandles, labels, ...
     'Orientation', 'horizontal', 'NumColumns', 4);
-styleDenseLegend(lgd, 8.4);
+styleDenseLegend(lgd, 9.2);
 if isprop(lgd, 'ItemTokenSize')
     lgd.ItemTokenSize = [10, 6];
 end
@@ -703,12 +707,12 @@ text(ax, 0.012, 0.985, label, 'Units', 'normalized', ...
 end
 
 
-function compactPanelLabel(ax, label, fontSize)
+function labelHandle = compactPanelLabel(ax, label, fontSize)
 % Small, in-panel title for dense AAAI multi-panel figures.
 if nargin < 3
     fontSize = 8.2;
 end
-text(ax, 0.025, 0.975, label, 'Units', 'normalized', ...
+labelHandle = text(ax, 0.025, 0.975, label, 'Units', 'normalized', ...
     'FontName', 'Times New Roman', 'FontSize', fontSize, ...
     'FontWeight', 'bold', 'Color', [0 0 0], ...
     'HorizontalAlignment', 'left', 'VerticalAlignment', 'top', ...
@@ -717,20 +721,22 @@ end
 
 
 function styleDenseAxes(ax)
-% Typography and strokes sized for 1.5--1.6 inch panels at final print size.
+% Ordinary text remains at least 9 pt after the final manuscript scaling.
 BwkPlot.styleAxes(ax);
-set(ax, 'FontSize', 6.2, 'LineWidth', 0.60, 'TickLength', [0.018 0.018]);
-ax.XLabel.FontSize = 6.7;
-ax.YLabel.FontSize = 6.7;
+set(ax, 'FontSize', 9.2, 'LineWidth', 0.60, 'TickLength', [0.018 0.018], ...
+    'XTickLabelRotation', 0);
+ax.XLabel.FontSize = 9.2;
+ax.YLabel.FontSize = 9.2;
 end
 
 
 function styleMainAxes(ax)
 % Typography for the 1.4-inch panels in the single-column main figure.
 BwkPlot.styleAxes(ax);
-set(ax, 'FontSize', 7.1, 'LineWidth', 0.65, 'TickLength', [0.018 0.018]);
-ax.XLabel.FontSize = 7.7;
-ax.YLabel.FontSize = 7.7;
+set(ax, 'FontSize', 9.2, 'LineWidth', 0.65, 'TickLength', [0.018 0.018], ...
+    'XTickLabelRotation', 0);
+ax.XLabel.FontSize = 9.2;
+ax.YLabel.FontSize = 9.2;
 end
 
 
