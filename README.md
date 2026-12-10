@@ -149,7 +149,11 @@ python scripts/prepare_paper_inputs.py
 Author and title metadata are provided in `CITATION.cff`. Publication metadata
 and a DOI will be added when available.
 
-No software or data license has been selected yet. Public availability does
-not grant additional reuse permissions beyond applicable copyright law.
-The paper's publication license and the software/data license are separate
-decisions.
+The original Python and MATLAB source code (`scripts/*.py`, `matlab/*.m`)
+and experiment configuration files (`scripts/*.json`) are licensed under
+the [MIT License](LICENSE).
+
+This software license does not cover the paper PDFs, figure files, or
+experimental data and recorded results. Their existing rights are unchanged;
+no additional license for those materials is granted here. Third-party
+dependencies remain under their respective licenses.
